@@ -1,0 +1,30 @@
+# Rahasia — JANGAN PERNAH di-commit
+.signing/
+kunci-rahasia/
+*.jks
+*.keystore
+password.txt
+*.pem
+*.key
+
+# Hasil build
+release/
+build/
+android/build/
+*.apk
+*.idsig
+*.exe
+*.zip
+desktop/installer/payload.zip
+desktop/installer/app.exe.gz
+*.syso
+*.class
+
+# Dependensi
+node_modules/
+
+# Sistem/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
