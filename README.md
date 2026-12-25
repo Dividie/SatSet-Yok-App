@@ -1,8 +1,30 @@
-# SatSet Yok v4.0.2
+<p align="center">
+  <img src="logo.png" alt="Logo SatSet Yok" width="128" />
+</p>
 
-Kirim file HP ⇄ desktop (dan HP ⇄ HP lewat hotspot) lewat jaringan lokal.
-Cepat, simpel, mewah — seperti Quick Share.
-Tanpa internet, tanpa akun, tanpa cloud. File tidak pernah keluar dari jaringan lokalmu.
+<h1 align="center">SatSet Yok</h1>
+
+<p align="center">
+  Kirim file HP ⇄ desktop (dan HP ⇄ HP lewat hotspot) lewat jaringan lokal.<br />
+  Cepat, simpel, mewah — seperti Quick Share.<br />
+  Tanpa internet, tanpa akun, tanpa cloud. File tidak pernah keluar dari jaringan lokalmu.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Dividie/SatSet-Yok-App/releases/latest/download/SatSetYok.apk">
+    <img src="https://img.shields.io/badge/Android-Unduh_APK-2E9E5B?style=for-the-badge" alt="Unduh untuk Android" />
+  </a>
+  <a href="https://github.com/Dividie/SatSet-Yok-App/releases/latest/download/SatSetYok-Setup.exe">
+    <img src="https://img.shields.io/badge/Windows-Unduh_Setup-2E6BFF?style=for-the-badge" alt="Unduh untuk Windows" />
+  </a>
+  <a href="https://github.com/Dividie/SatSet-Yok-App/releases/latest/download/SatSetYok-Portable.zip">
+    <img src="https://img.shields.io/badge/Windows-Versi_Portable-0B1E4B?style=for-the-badge" alt="Unduh versi portable Windows" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Android 10+ &nbsp;·&nbsp; Windows 10/11 64-bit &nbsp;·&nbsp; <a href="https://github.com/Dividie/SatSet-Yok-App/releases">Semua rilis</a></sub>
+</p>
 
 Baru di v4.0.2: seluruh teks di dalam aplikasi dipoles agar lebih estetik dan
 konsisten (istilah "Mode Privat", "kode QR", "Wi-Fi", tanpa emoji pada label,
