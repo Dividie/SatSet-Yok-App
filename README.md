@@ -106,7 +106,7 @@ Hotspot HP penerima adalah jaringan lokal yang sama seperti satu Wi-Fi,
 jadi SatSet Yok bekerja persis sama — **tidak memakai kuota internet**,
 data seluler boleh dimatikan. Tidak perlu Bluetooth (yang jauh lebih lambat).
 1. HP **penerima**: nyalakan **Hotspot** (Pengaturan → Hotspot). Aplikasi akan
-   menampilkan pill **📡 Hotspot aktif**.
+   menampilkan label **Hotspot Aktif**.
 2. HP **pengirim**: sambungkan Wi-Fi ke hotspot tersebut.
 3. Buka SatSet Yok di keduanya → pilih perangkat seperti biasa.
    Bila perangkat tidak muncul otomatis (sebagian hotspot memblokir pencarian),
@@ -129,13 +129,13 @@ melihat layarmu yang bisa mengirim. Penerima menampilkan **PIN 6 digit + kode QR
 - **Tema:** Terang / Gelap / Ikuti sistem di Pengaturan kedua aplikasi (default Terang).
 - **Kirim teks:** segmented **Teks** — ketik/tempel, kirim seperti file.
   Penerima menyetujui lalu teks otomatis tersalin ke clipboard-nya.
-- **Kirim folder:** tombol Kirim Folder mengompres folder jadi ZIP lalu mengirimnya;
+- **Kirim folder:** tombol Kirim Folder/Pilih Folder mengompres folder menjadi ZIP lalu mengirimnya;
   di desktop folder juga bisa di-drag-and-drop, termasuk dijatuhkan di kartu perangkat.
 - **Tempel cepat (desktop):** Ctrl+V setelah menyalin file di Explorer atau
   screenshot (Win+Shift+S) langsung masuk daftar kirim.
 - **Riwayat:** klik/ketuk baris untuk membuka file hasil atau menyalin ulang teks.
   Catatan privasi: teks tersimpan di riwayat lokal — Hapus riwayat bila tidak ingin.
-- **Folder tujuan (desktop):** Pengaturan → Folder hasil (Ubah/Reset/Buka).
+- **Folder tujuan (desktop):** Pengaturan → Folder Tujuan (Ubah/Atur Ulang/Buka).
 - **Favorit:** bintang pada kartu perangkat agar selalu tampil paling atas.
 - **Share dari aplikasi lain (HP):** bagikan file → **Kirim dengan SatSet Yok**.
 - **Desktop:** ikon tray + notifikasi permintaan masuk/transfer selesai,
@@ -164,7 +164,7 @@ melihat layarmu yang bisa mengirim. Penerima menampilkan **PIN 6 digit + kode QR
 - **Tidak ada koneksi internet sama sekali**: tanpa server, analitik, iklan, telemetri.
   Hanya port UDP 47821 (cari perangkat) + TCP 47822 (transfer) di jaringan lokal,
   hanya selama aplikasi terbuka.
-- **Source code lengkap disertakan** (`SatSetYok-Source.zip`), bisa di-build ulang
+- **Source code lengkap terbuka** di repositori ini dan dapat dibangun ulang
   dengan `build.sh`. Library pihak ketiga hanya untuk QR: ZXing core 3.5.3
   (Android) dan qrcode (desktop), di luar runtime Electron/Chromium itu sendiri.
 
@@ -197,7 +197,7 @@ lalu `cd desktop-electron && npm install && cd .. && ./build.sh`
 Detail protokol: `PROTOCOL.md`. Uji interoperabilitas: `desktop-electron/test-core.js`
 + folder `tests/` (Java). Folder `desktop/` adalah desktop Go lama (v3, legacy).
 
-Versi 4.0.2 — dibuat untuk Anang.
+Versi 4.0.2.
 
 ## Lisensi
 
