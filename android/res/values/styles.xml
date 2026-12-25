@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet brand tetap biru-putih. Tema terpilih (Terang default/Gelap/
+         Sistem) diterapkan programatik di MainActivity; style ini hanya
+         warna awal jendela agar tidak berkedip. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#2E6BFF</item>
+        <item name="android:colorPrimaryDark">#1D4ED8</item>
+        <item name="android:colorAccent">#2E6BFF</item>
+        <item name="android:statusBarColor">#EEF4FF</item>
+        <item name="android:navigationBarColor">#EEF4FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#EEF4FF</item>
+    </style>
+</resources>

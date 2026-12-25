@@ -1,0 +1,1 @@
+{"author":"Anang","dependencies":{"qrcode":"^1.5.4"},"description":"SatSet Yok — kirim file HP ⇄ desktop lewat jaringan Wi-Fi lokal, terenkripsi ujung-ke-ujung.","license":"UNLICENSED","main":"main.js","name":"satset-yok","private":true,"scripts":{"start":"electron .","test-core":"node test-core.js"},"version":"4.0.2"}

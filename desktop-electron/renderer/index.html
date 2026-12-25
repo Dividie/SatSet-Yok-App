@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatSet Yok</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="../assets/logo.png" alt="" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">SatSet Yok</div>
+        <div class="brand-sub">Berbagi file di jaringan lokal</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-page="terima">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span>Terima</span>
+      </button>
+      <button class="nav-item active" data-page="kirim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span>Kirim</span>
+      </button>
+      <button class="nav-item" data-page="riwayat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg>
+        <span>Riwayat</span>
+      </button>
+      <button class="nav-item" data-page="pengaturan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="profile-card" id="profile-card" title="Buka Pengaturan">
+      <div class="avatar" id="sidebar-avatar">?</div>
+      <div class="profile-meta">
+        <div class="profile-name" id="sidebar-name">Perangkat ini</div>
+        <div class="profile-status"><span class="dot"></span><span id="sidebar-status">Siap menerima</span></div>
+      </div>
+    </div>
+    <div class="sidebar-version">v4.0.2 • Terenkripsi ujung-ke-ujung</div>
+  </aside>
+
+  <!-- Konten -->
+  <main class="content">
+    <div class="drag-strip"></div>
+
+    <!-- KIRIM -->
+    <section class="page active" id="page-kirim">
+      <header class="page-head">
+        <div>
+          <h1>Kirim</h1>
+          <p class="page-sub">Pilih file atau teks, lalu pilih perangkat tujuan. Tanpa kabel, tanpa internet.</p>
+        </div>
+        <div class="segmented" id="mode-segmented" role="tablist">
+          <button class="seg active" data-mode="file">File</button>
+          <button class="seg" data-mode="text">Teks</button>
+        </div>
+      </header>
+
+      <div id="file-mode">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M4 20h16"/></svg>
+          </div>
+          <div class="dropzone-title">Seret file atau folder ke sini</div>
+          <div class="dropzone-sub">atau tempel dengan <kbd>Ctrl</kbd>+<kbd>V</kbd> setelah menyalin file atau tangkapan layar</div>
+          <div class="dropzone-actions">
+            <button class="btn btn-primary" id="btn-pick-files">Pilih File</button>
+            <button class="btn btn-ghost" id="btn-pick-folder">Pilih Folder</button>
+            <button class="btn btn-ghost" id="btn-paste">Tempel</button>
+          </div>
+        </div>
+        <div class="file-list" id="file-list"></div>
+      </div>
+
+      <div id="text-mode" class="hidden">
+        <div class="card text-card">
+          <textarea id="text-input" maxlength="20000" placeholder="Tulis atau tempel teks dan tautan di sini…"></textarea>
+          <div class="text-bar">
+            <span class="muted" id="text-count">0 / 20.000 karakter</span>
+            <span class="spacer"></span>
+            <button class="btn btn-ghost btn-small" id="btn-paste-text">Tempel dari clipboard</button>
+            <button class="btn btn-ghost btn-small" id="btn-clear-text">Bersihkan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-row">
+        <div class="section-label">Perangkat terdekat</div>
+        <span class="muted small" id="discover-status"></span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost btn-small" id="btn-refresh">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          Perbarui
+        </button>
+      </div>
+      <div class="device-grid" id="device-grid"></div>
+
+      <div class="send-bar card">
+        <div class="send-info">
+          <div class="status-text" id="status-text">Siap.</div>
+          <div class="progress-wrap hidden" id="progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-meta muted small" id="progress-meta"></div>
+          </div>
+        </div>
+        <button class="btn btn-ghost hidden" id="btn-cancel">Batal</button>
+        <button class="btn btn-send" id="btn-send" disabled>Pilih file</button>
+      </div>
+    </section>
+
+    <!-- TERIMA -->
+    <section class="page" id="page-terima">
+      <header class="page-head">
+        <div>
+          <h1>Terima</h1>
+          <p class="page-sub">Perangkat lain di jaringan Wi-Fi yang sama dapat mengirim ke sini. Setiap kiriman memerlukan persetujuan Anda.</p>
+        </div>
+      </header>
+      <div class="receive-grid">
+        <div class="card hero-card">
+          <div class="hero-avatar-wrap">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay"></div>
+            <div class="avatar avatar-hero" id="hero-avatar">?</div>
+            <div class="hero-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#0B1E4B"/></svg>
+            </div>
+          </div>
+          <div class="hero-name" id="hero-name">Perangkat ini</div>
+          <div class="pill pill-green"><span class="dot"></span>Siap menerima</div>
+          <p class="muted hero-note" id="hero-note">Tanpa Mode Privat, pengirim tidak memerlukan PIN. Anda tetap menyetujui setiap kiriman yang masuk.</p>
+        </div>
+        <div class="receive-side">
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="card-title">Mode Privat</div>
+                <p class="muted small">Hanya orang yang dapat melihat layar ini yang bisa mengirim, dengan PIN atau kode QR.</p>
+              </div>
+              <button class="switch" id="private-switch" role="switch" aria-checked="false"><span class="switch-knob"></span></button>
+            </div>
+            <div id="private-panel" class="private-panel hidden">
+              <div class="qr-box"><img id="qr-img" alt="Kode QR Mode Privat"></div>
+              <div class="pin-box">
+                <div class="section-label">PIN</div>
+                <div class="pin-digits" id="pin-digits">------</div>
+                <p class="muted small">Ponsel: pindai kode QR dengan kamera. Komputer lain: masukkan PIN ini.</p>
+                <button class="btn btn-ghost btn-small" id="btn-rotate">Perbarui Kode</button>
+              </div>
+            </div>
+            <div id="private-off-info" class="info-strip">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.7 7 9.3 4-1.6 7-4.8 7-9.3V5.8L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
+              <span>Setiap kiriman terenkripsi ujung-ke-ujung. File tidak dibuka secara otomatis dan tidak menimpa file yang sudah ada.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Folder Tujuan</div>
+            <p class="muted small path-text" id="receive-folder">—</p>
+            <button class="btn btn-ghost btn-small" id="btn-open-folder">Buka Folder Tujuan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="page" id="page-riwayat">
+      <header class="page-head">
+        <div>
+          <h1>Riwayat</h1>
+          <p class="page-sub">Pilih baris untuk membuka file atau menyalin ulang teks.</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-clear-history">Hapus Riwayat</button>
+      </header>
+      <div class="card table-card">
+        <div class="table-head">
+          <span class="col-name">Nama</span><span class="col-device">Perangkat</span>
+          <span class="col-size">Ukuran</span><span class="col-time">Waktu</span><span class="col-status">Status</span>
+        </div>
+        <div id="history-list"></div>
+        <div class="empty-state hidden" id="history-empty">
+          <div class="empty-title">Belum ada riwayat</div>
+          <p class="muted small">Kiriman yang Anda kirim dan terima akan tercatat di sini.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="page" id="page-pengaturan">
+      <header class="page-head">
+        <div>
+          <h1>Pengaturan</h1>
+          <p class="page-sub">Kelola nama perangkat, tema, dan folder tujuan.</p>
+        </div>
+      </header>
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-title">Profil Perangkat</div>
+          <div class="profile-edit">
+            <div class="avatar avatar-lg" id="settings-avatar">?</div>
+            <div class="profile-fields">
+              <label class="field-label" for="name-input">Nama perangkat</label>
+              <div class="field-row">
+                <input id="name-input" maxlength="40" placeholder="Nama perangkat ini">
+                <button class="btn btn-primary" id="btn-save-name">Simpan</button>
+              </div>
+              <div class="field-label">Warna Avatar</div>
+              <div class="swatches" id="swatches"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Tema</div>
+          <div class="segmented segmented-wide" id="theme-segmented">
+            <button class="seg" data-theme="light">Terang</button>
+            <button class="seg" data-theme="dark">Gelap</button>
+            <button class="seg" data-theme="system">Ikuti Sistem</button>
+          </div>
+          <div class="card-title spaced">Folder Tujuan</div>
+          <p class="muted small path-text" id="settings-folder">—</p>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-small" id="btn-change-folder">Ubah</button>
+            <button class="btn btn-ghost btn-small" id="btn-reset-folder">Atur Ulang</button>
+            <button class="btn btn-ghost btn-small" id="btn-open-folder-2">Buka</button>
+          </div>
+        </div>
+        <div class="card settings-wide">
+          <div class="card-title">Tentang dan Keamanan</div>
+          <p class="muted small">
+            SatSet Yok v4.0.2 bekerja sepenuhnya di jaringan lokal Anda, dalam jendelanya
+            sendiri. File tidak pernah melewati internet — tanpa akun dan tanpa cloud. Setiap
+            kiriman terenkripsi ujung-ke-ujung (ECDH P-256 dan AES-256-GCM). Penerima selalu
+            memberikan persetujuan, nama file dibersihkan, file yang sudah ada tidak ditimpa,
+            dan keutuhan data diverifikasi dengan SHA-256.
+          </p>
+          <p class="muted small">
+            <strong>Berbagi lewat hotspot:</strong> aktifkan hotspot pada salah satu ponsel,
+            sambungkan perangkat lain ke hotspot tersebut, lalu buka SatSet Yok di keduanya.
+            Hotspot berfungsi sebagai jaringan lokal yang sama, sehingga perangkat dapat saling
+            menemukan tanpa internet. Transfernya sendiri tidak memakai kuota data.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal prompt terima -->
+<div class="modal-backdrop hidden" id="prompt-modal">
+  <div class="modal">
+    <div class="modal-avatar avatar" id="prompt-avatar">?</div>
+    <h2 id="prompt-title">Permintaan Kiriman Masuk</h2>
+    <p class="muted" id="prompt-sub"></p>
+    <div class="prompt-files" id="prompt-files"></div>
+    <div class="prompt-text hidden" id="prompt-text"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="prompt-reject">Tolak</button>
+      <button class="btn btn-primary" id="prompt-accept">Terima</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal PIN -->
+<div class="modal-backdrop hidden" id="pin-modal">
+  <div class="modal modal-small">
+    <h2>Mode Privat</h2>
+    <p class="muted" id="pin-sub">Masukkan PIN enam digit yang ditampilkan pada perangkat penerima.</p>
+    <input id="pin-input" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="------">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="pin-cancel">Batal</button>
+      <button class="btn btn-primary" id="pin-submit">Kirim</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay sukses -->
+<div class="success-overlay hidden" id="success-overlay">
+  <div class="success-card">
+    <svg class="success-check" viewBox="0 0 52 52">
+      <circle class="success-circle" cx="26" cy="26" r="24" fill="none"/>
+      <path class="success-tick" fill="none" d="M14 27l8 8 16-17"/>
+    </svg>
+    <div class="success-title" id="success-title">Berhasil</div>
+    <div class="muted small" id="success-detail"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<!-- Layar error init (tidak pernah layar putih) -->
+<div class="fatal hidden" id="fatal">
+  <div class="fatal-card">
+    <h2>Aplikasi Tidak Dapat Dimuat</h2>
+    <p class="muted" id="fatal-message"></p>
+    <button class="btn btn-primary" onclick="location.reload()">Muat Ulang</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
